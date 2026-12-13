@@ -1,5 +1,8 @@
 # mihomo-rule-doctor
 
+[![CI](https://github.com/Caoxudeyou/mihomo-rule-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/Caoxudeyou/mihomo-rule-doctor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 分析 Clash / Mihomo / Stash 配置：统计规则、展开规则集条数、找出重复和被遮蔽的规则、估算规则数据内存、检查规则集与 GeoIP 下载地址是否可达——全程不输出你的密钥、节点密码或订阅 token。
 
 Analyze Clash / Mihomo / Stash configs: count and expand rules, find
