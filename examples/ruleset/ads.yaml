@@ -1,0 +1,7 @@
+# Synthetic domain-behavior provider file.
+payload:
+  - '+.ads.example.com'
+  - '+.tracker.example.net'
+  - 'banner.example.org'
+  - '+.popup.example.io'
+  - '+.metrics.example.dev'

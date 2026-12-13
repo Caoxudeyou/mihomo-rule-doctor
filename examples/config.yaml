@@ -1,0 +1,42 @@
+# Synthetic example config. Every value here is fictional.
+mixed-port: 7890
+external-controller: 127.0.0.1:9090
+secret: "example-secret-do-not-use"
+
+geox-url:
+  geoip: "https://raw.githubusercontent.com/example-org/geo-data/release/geoip.dat"
+  geosite: "https://raw.githubusercontent.com/example-org/geo-data/release/geosite.dat"
+
+rule-providers:
+  ads:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/example-org/rules/main/ads.yaml?token=FAKE-TOKEN"
+    path: ./ruleset/ads.yaml
+    interval: 86400
+  cn-ip:
+    type: http
+    behavior: ipcidr
+    url: "https://raw.githubusercontent.com/example-org/rules/main/cn-ip.yaml"
+    path: ./ruleset/cn-ip.yaml
+    interval: 86400
+  not-downloaded:
+    type: http
+    behavior: classical
+    url: "https://example.invalid/rules.yaml"
+    path: ./ruleset/not-downloaded.yaml
+    interval: 86400
+
+rules:
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - RULE-SET,ads,REJECT
+  - DOMAIN-KEYWORD,video,Proxy
+  - DOMAIN-SUFFIX,video.example.com,Proxy
+  - DOMAIN-SUFFIX,example.com,DIRECT
+  - DOMAIN,www.example.com,DIRECT
+  - DOMAIN-SUFFIX,example.com,DIRECT
+  - RULE-SET,cn-ip,DIRECT
+  - RULE-SET,missing-provider,Proxy
+  - GEOIP,CN,DIRECT
+  - MATCH,Proxy
